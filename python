@@ -1,0 +1,95 @@
+#########################################################################################################
+#class learning stuff
+#########################################################################################################
+
+def idk():
+    for i in [1, 2, 3]:
+        print(i)
+idk()
+# YIPPEEEE
+
+print("What is your name?")
+name = input()
+print("Hello " + name)
+
+age = input("What is your age? ")
+
+while not age.isdigit():
+    print("NOT A NUMBER")
+    age = input("What is your age? ")
+print("Your age is " + age)
+
+
+#########################################################################################################
+#Pseudo Code 
+#########################################################################################################
+
+#task 1 Convert text to uppercase and print result
+text = input("Enter some text: ")
+uppercase_text = text.upper()
+print(uppercase_text)
+
+#task 2 ask user for 2 numbers and print their sum
+num1 = input("Enter the first number: ")
+num2 = input("Enter the second number: ")
+while not num1.isdigit() or not num2.isdigit():
+    print("Please enter valid numbers.")
+    num1 = input("Enter the first number: ")
+    num2 = input("Enter the second number: ")
+sum_result = int(num1) + int(num2)
+print("The sum of the two numbers is: " + str(sum_result))
+
+#task 3 Get an unknown amount of numbers from the user and add them together, print out the result.
+numbers = []
+while True:
+    num = input("Enter a number (or type 'done' to finish): ")
+    if num.lower() == 'done':
+        break
+    elif num.isdigit():
+        numbers.append(int(num))
+    else:
+        print("Please enter a valid number.")
+
+if numbers:
+    total = sum(numbers)
+    print("The sum of the entered numbers is: " + str(total))
+else:
+    print("No valid numbers were entered.")
+
+#task 4 Have the user define a maximum whole number, print out a random number between 0 and their number. Allow the user to play again or quit.
+mNum = input("Enter a maximum whole number: ")  
+while not mNum.isdigit():
+        print("Please enter a valid whole number.")
+        mNum = input("Enter a maximum whole number: ")
+import random
+max_num = int(mNum)
+random_number = random.randint(0, max_num)
+print("Random number between 0 and " + str(max_num) + ": " + str(random_number))
+
+play_again = input("Do you want to play again? (yes/no): ")
+while play_again.lower() == 'yes':
+    mNum = input("Enter a maximum whole number: ")
+    while not mNum.isdigit():
+        print("Please enter a valid whole number.")
+        mNum = input("Enter a maximum whole number: ")
+    max_num = int(mNum)
+    random_number = random.randint(0, max_num)
+    print("Random number between 0 and " + str(max_num) + ": " + str(random_number))
+    play_again = input("Do you want to play again? (yes/no): ")
+
+#task 5 Get a random number. If the number is even print “RIGHT”, if it’s odd, print “LEFT”.
+#Do this ten times. Print out how many times it was “LEFT” and how many times it was “RIGHT”.
+left_count = 0
+right_count = 0
+for x in range(10):
+    random_number = random.randint(0, 100)
+    if random_number % 2 == 0:
+        print("RIGHT")
+        right_count += 1
+    else:
+        print("LEFT")
+        left_count += 1
+print(f"Number of times 'LEFT': {left_count}")
+print(f"Number of times 'RIGHT': {right_count}")
+
+#########################################################################################################
